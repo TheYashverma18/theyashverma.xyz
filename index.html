@@ -1157,7 +1157,8 @@ try {
   let back = null;
   try { back = sessionStorage.getItem('homeY'); sessionStorage.removeItem('homeY'); } catch (e) { /* storage blocked */ }
   const navType = (performance.getEntriesByType('navigation')[0] || {}).type;
-  const from = /^#(work|about|skills)$/.test(location.hash) ? $(location.hash) : null;
+  const spot = navType === 'reload' ? null : (/^#(work|about|skills)$/.exec(location.hash) || [])[1] || (navType === 'back_forward' && history.state && history.state.at), from = spot ? $('#' + spot) : null;
+  if (location.hash) try { history.replaceState({ at: spot }, '', location.pathname + location.search); } catch (e) { /* sandboxed */ }
   try { history.scrollRestoration = 'manual'; } catch (e) { /* sandboxed */ }
   if (from || (back != null && navType === 'back_forward')) {
     if (GL) GL.layout();
