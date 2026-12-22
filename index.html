@@ -101,6 +101,11 @@ main{overflow-x:clip}
   .big{top:calc(var(--nav) + 16px);height:28%}
   .sig{bottom:10%}
 }
+@supports(left:round(50% - 1px,1px)){
+  .sheet,.hero{height:round(100svh,1px)}
+  .me{--pw:round(var(--ph)*.925,2px);left:round(50% - var(--pw)*.45,1px);height:round(var(--ph)*.905,1px)}
+  .sig{left:round(50% - var(--sgw)/2,1px)}
+}
 
 /* the strap of the ID card hangs from the edge of the poster */
 [data-mode=light] .hero{-webkit-clip-path:inset(-20px -100vw 0);clip-path:inset(-20px -100vw 0)}
@@ -502,7 +507,7 @@ try {
   /* the poster as particles, in screen pixels. Every particle is a small tile of the real picture: while it rests, the tiles
      together are the poster itself, so nothing changes when they take its place. A tile rounds off into a dot as it flies */
   const PVS = `
-    uniform float uQ, uOff, uDpr, uTime, uCell, uLight, uEdge, uSign, uFade; uniform vec2 uRes, uPage;
+    uniform float uQ, uOff, uDpr, uTime, uCell, uLight, uEdge, uSign, uFade; uniform vec2 uRes, uPage; uniform vec3 uMap;
     attribute vec4 aK; attribute vec4 aC; attribute vec4 aS; /* aK: when it leaves, where it drifts, two random numbers. aC: the photo alone, aS: the whole poster; a = how solid */
     varying vec4 vC; varying vec3 vT; varying vec2 vUv; varying vec2 vS; varying float vO;
     void main(){
@@ -513,12 +518,12 @@ try {
       float ang = aK.y;
       vec2 fly = vec2(cos(ang), sin(ang)) * (36. + aK.z * aK.z * 300.) + vec2(120. * (aK.w - .3), -90. - 130. * aK.x);
       fly += vec2(sin(uTime * .9 + v * 9. + ang), cos(uTime * .8 + aK.z * 7.)) * 16.;
-      vec2 q = position.xy + fly * e * u;
+      vec2 q = uMap.xy + position.xy * uMap.z + fly * e * u;
       q.y -= uOff * (1. - .3 * e);
       gl_Position = vec4(q.x / uRes.x * 2. - 1., 1. - q.y / uRes.y * 2., 0., 1.);
       float round_ = smoothstep(0., .2, rel);
       float size = mix(uCell + 1. / uDpr, uCell * 1.3 * (1. - .3 * e + step(.94, aK.w) * e * 1.5), round_);
-      gl_PointSize = size * uDpr;
+      gl_PointSize = size * uDpr * uMap.z;
       vUv = position.xy / uPage; vS = vec2(size) / uPage;
       vec3 ph = mix(aC.rgb, aS.rgb, uSign);
       vec3 lit = max(ph, vec3(.15));
@@ -569,7 +574,7 @@ try {
     dust.frustumCulled = false;
     scene.add(dust);
 
-    const pu = { uQ: { value: 0 }, uOff: { value: 0 }, uDpr: { value: dpr }, uTime: uni.uTime, uLight: uni.uLight, uEdge: { value: 1e5 }, uSign: { value: 1 }, uFade: { value: 1 }, uCell: { value: 3 }, uTex: { value: null }, uGrid: { value: new THREE.Vector2(3, 3) }, uRes: { value: new THREE.Vector2(1, 1) }, uPage: { value: new THREE.Vector2(1, 1) } };
+    const pu = { uQ: { value: 0 }, uOff: { value: 0 }, uDpr: { value: dpr }, uTime: uni.uTime, uLight: uni.uLight, uEdge: { value: 1e5 }, uSign: { value: 1 }, uFade: { value: 1 }, uCell: { value: 3 }, uTex: { value: null }, uGrid: { value: new THREE.Vector2(3, 3) }, uRes: { value: new THREE.Vector2(1, 1) }, uPage: { value: new THREE.Vector2(1, 1) }, uMap: { value: new THREE.Vector3(0, 0, 1) } };
     const dots = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ uniforms: pu, vertexShader: PVS, fragmentShader: PFS, transparent: true, premultipliedAlpha: true, depthWrite: false, depthTest: false }));
     dots.frustumCulled = false; dots.visible = false; dots.renderOrder = 2;
     scene.add(dots);
@@ -581,6 +586,8 @@ try {
       const g = Array.from({ length: 4096 }, Math.random), at = (x, y) => g[(x & 63) + (y & 63) * 64], f = t => t * t * (3 - 2 * t);
       return (x, y) => { const X = Math.floor(x), Y = Math.floor(y), u = f(x - X), v = f(y - Y); return (at(X, Y) * (1 - u) + at(X + 1, Y) * u) * (1 - v) + (at(X, Y + 1) * (1 - u) + at(X + 1, Y + 1) * u) * v; };
     })();
+    const place = el => { const c = getComputedStyle(el); return [c.left, c.top, c.width, c.height].map(parseFloat); };
+    let cut = null; /* where the photo was when the tiles were cut */
     const sample = () => {
       const W = pageW(), H = hero.offsetHeight, k = [W, H, isLight()].join();
       if (!meImg.naturalWidth || !W || (ok && k === key)) return;
@@ -591,15 +598,16 @@ try {
         const [cP, xP] = board(), [cB, xB] = board();
         /* the photo, with the same fade at the bottom as on the page */
         xP.setTransform(sx, 0, 0, sy, 0, 0);
-        xP.beginPath(); xP.rect(-70, -70, W + 140, me.offsetTop + me.offsetHeight + 70); xP.clip();
-        xP.drawImage(meImg, me.offsetLeft, me.offsetTop, meImg.offsetWidth, meImg.offsetHeight);
+        const [ml, mt, mw, mh] = place(me), ih = mw * meImg.naturalHeight / meImg.naturalWidth;
+        xP.beginPath(); xP.rect(-70, -70, W + 140, mt + mh + 70); xP.clip();
+        xP.drawImage(meImg, ml, mt, mw, ih);
         if (!isLight()) {
-          const t = me.offsetTop, h = meImg.offsetHeight, g = xP.createLinearGradient(0, t, 0, t + h);
+          const t = mt, h = ih, g = xP.createLinearGradient(0, t, 0, t + h);
           g.addColorStop(0, '#000'); g.addColorStop(.72, '#000'); g.addColorStop(.9, 'rgba(0,0,0,0)');
           xP.globalCompositeOperation = 'destination-in'; xP.fillStyle = g; xP.fillRect(0, 0, W, H);
         }
         /* the whole poster: letters, the photo's soft shadow on them, photo, signature */
-        const svg = (box, fn) => { const v = $('svg', box).viewBox.baseVal; xB.setTransform(sx, 0, 0, sy, 0, 0); xB.translate(box.offsetLeft, box.offsetTop); xB.scale(box.offsetWidth / v.width, box.offsetHeight / v.height); xB.translate(-v.x, -v.y); fn(); };
+        const svg = (box, fn) => { const v = $('svg', box).viewBox.baseVal, [l, t, w, h] = place(box); xB.setTransform(sx, 0, 0, sy, 0, 0); xB.translate(l, t); xB.scale(w / v.width, h / v.height); xB.translate(-v.x, -v.y); fn(); };
         xB.fillStyle = isLight() ? '#0b0b0b' : '#b4ff39';
         svg(big, () => $$('path', big).forEach(p => xB.fill(new Path2D(p.getAttribute('d')))));
         xB.setTransform(1, 0, 0, 1, 0, 0);
@@ -634,7 +642,7 @@ try {
         const tex = c => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.premultiplyAlpha = true; if (renderer.initTexture) renderer.initTexture(t); return t; };
         if (texP) { texP.dispose(); texB.dispose(); }
         texP = tex(cP); texB = tex(cB);
-        pu.uTex.value = pu.uSign.value ? texB : texP; pu.uPage.value.set(W, H); pu.uCell.value = Math.max(gx, gy); pu.uGrid.value.set(gx, gy); key = k; ok = true;
+        pu.uTex.value = pu.uSign.value ? texB : texP; pu.uPage.value.set(W, H); pu.uCell.value = Math.max(gx, gy); pu.uGrid.value.set(gx, gy); cut = [ml, mt, mw]; pu.uMap.value.set(0, 0, 1); key = k; ok = true;
       } catch (e) { ok = false; }
     };
 
@@ -661,6 +669,7 @@ try {
       raf = requestAnimationFrame(tick);
       const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
       if (!reduce) uni.uTime.value += dt;
+      if (enterQ > 0) follow();
       if (qS !== qT && !enterQ) { /* follow the scroll with a little easing, so a flick of the finger still looks fluid */
         qS += (qT - qS) * (1 - Math.exp(-dt * 11)); if (Math.abs(qT - qS) < .0015) qS = qT;
         put(qS);
@@ -673,6 +682,8 @@ try {
       cancelAnimationFrame(raf);
       if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); }
     });
+    /* a phone can still change the page's height while it loads: until the photo has taken over, the tiles follow it */
+    const follow = () => { measure(); if (!cut) return; const [l, t, w] = place(me), z = w / cut[2]; pu.uMap.value.set(l - cut[0] * z, t - cut[1] * z, z); };
     let qT = 0, qS = 0, first = true, paint = null;
     const put = q => { pu.uQ.value = q; uni.uDust.value = q; still = false; dots.visible = ok && q > 0 && q < 1; if (paint) paint(q); };
 
@@ -953,6 +964,8 @@ try {
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('modechange', () => requestAnimationFrame(onScroll));
 
+  let seenH = 0;
+  new ResizeObserver(() => { const h = hero.offsetHeight, near = Math.abs(h - seenH) < 80; seenH = h; if (near && GL && !root.classList.contains('intro') && !root.classList.contains('gather')) { LC = null; GL.resize(); } }).observe(hero);
   let rz = 0;
   addEventListener('resize', () => {
     clearTimeout(rz);
@@ -971,7 +984,7 @@ try {
       raf = mx === tx && my === ty ? 0 : requestAnimationFrame(step);
     };
     const to = (x, y) => { tx = x; ty = y; if (!raf && (tx !== mx || ty !== my)) raf = requestAnimationFrame(step); };
-    addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && scrollY < innerHeight * .1) to(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && scrollY < innerHeight * .1 && !root.classList.contains('gather')) to(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
     let wasUp = true;
     addEventListener('scroll', () => { const up = scrollY < innerHeight * .2; if (up || wasUp) put(); wasUp = up; }, { passive: true });
   }
