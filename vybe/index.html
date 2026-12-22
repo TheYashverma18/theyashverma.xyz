@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vybe | Yash Verma</title>
+<meta name="claude:search" content="Project page for Vybe, a social media app. A short title row, then the feed, stories, chat, calls, games and profile screens in one row. Compact case study page with dark and light mode.">
+<meta name="description" content="Vybe is a social media app designed and built by Yash Verma. Feed, stories, chat, calls and games in one place.">
+<meta name="theme-color" content="#000000">
+<script src="../assets/theme.js"></script>
+<link rel="canonical" href="https://theyashverma.xyz/vybe">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theyashverma.xyz/vybe">
+<meta property="og:title" content="Vybe | Yash Verma">
+<meta property="og:description" content="A social media app I designed and built. Feed, stories, chat, calls and games in one place.">
+<meta property="og:site_name" content="Yash Verma">
+<meta property="og:image" content="https://theyashverma.xyz/assets/preview/vybe.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vybe, a social media app by Yash Verma">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://theyashverma.xyz/assets/preview/vybe.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23000%27/%3E%3Cpath fill=%27%23ff2d4a%27 d=%27M18 20h8v4h4v-4h8v4h4v12h-4v4h-4v4h-4v4h-4v-4h-4v-4h-4v-4h-4V24h4z%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/page.css">
+<style>
+.vlogo{display:block;width:auto;height:clamp(34px,3.4vw,44px);margin-bottom:12px;fill:currentColor}
+/* the six screens, each one whole, with its name and one line under it */
+.screens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(16px,1.9vw,26px);margin:0;padding:0;list-style:none}
+.pf{display:block;overflow:hidden;aspect-ratio:560/1141;border:clamp(4px,.4vw,5px) solid #2a2a2a;border-radius:12.5%/6.2%;background:#000}
+.pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.scr{animation:up .6s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.scr h2{margin:16px 0 0;font:600 clamp(16px,1.4vw,18px)/1.2 var(--disp);letter-spacing:-.04em}
+.scr p{margin:5px 0 0;font:400 clamp(13px,1.05vw,14px)/1.5 var(--disp);letter-spacing:-.03em;color:var(--soft);text-wrap:pretty}
+@media(min-width:621px) and (max-width:1023px){.screens{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}}
+/* phones: one row to swipe through */
+@media(max-width:620px){
+  .screens{display:flex;gap:16px;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+  .screens::-webkit-scrollbar{display:none}
+  .scr{flex:none;width:min(60vw,250px);scroll-snap-align:start}
+}
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<main data-back="work" data-back-text="All projects">
+  <div class="wrap2">
+    <header class="head">
+      <div>
+        <h1><svg class="vlogo" viewBox="48 62 2246 767" role="img" aria-label="Vybe"><path fill-rule="evenodd" d="M286 828C230 566 171 306 48 64L348 64C321 129 294 199 294 271L295 406C295 482 327 640 423 640C505 640 550 521 550 453C550 312 392 262 392 161C392 92 451 64 511 64C625 64 671 148 671 254C671 463 544 681 398 828L340 828L286 828ZM726 828C820 737 899 645 936 520C910 508 880 501 856 488C705 408 729 198 669 64L965 64C936 135 912 210 912 287C912 328 929 468 982 468C1053 468 1081 318 1081 265C1081 186 1054 131 1016 64L1337 64C1227 196 1040 440 1040 611C1040 695 1069 758 1113 828L726 828ZM1174 828C1199 523 1228 332 1383 64C1483 67 1766 30 1766 183C1766 295 1637 340 1553 372C1667 427 1770 505 1770 645C1770 756 1696 828 1585 828L1174 828ZM1839 828C1823 703 1803 578 1803 450C1803 319 1823 192 1844 64L2194 64C2233 64 2258 79 2258 120C2258 157 2231 230 2218 265C2171 207 2129 130 2045 130C1966 130 1880 210 1880 292C1880 329 1888 342 1926 342C1991 342 2047 282 2112 282C2166 282 2191 324 2191 374C2191 420 2171 466 2119 466C2052 466 1995 397 1928 397C1897 397 1883 403 1883 437C1883 525 1965 635 2057 635C2141 635 2192 549 2238 494C2267 600 2277 717 2294 828L1839 828ZM1543 225C1543 173 1500 130 1448 130C1378 130 1352 231 1352 288C1352 429 1543 322 1543 225ZM1590 573C1590 495 1545 397 1455 397C1383 397 1350 451 1350 517C1350 595 1406 690 1494 690C1563 690 1590 633 1590 573Z"/></svg></h1>
+        <p>A social media app I designed and built. It sits between Twitter and Instagram.</p>
+      </div>
+      <div class="btns"><a class="btn" href="https://vybe.college" target="_blank" rel="noopener">Open Vybe<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn line" href="https://github.com/TheYashverma18/vybe" target="_blank" rel="noopener">Architecture on GitHub</a></div>
+    </header>
+    <ul class="screens" tabindex="0" aria-label="Screens of the app">
+      <li class="scr" style="--i:0"><span class="pf"><img src="../assets/vybe/feed.webp" alt="Feed screen of Vybe" width="560" height="1141"></span><h2>Feed</h2><p>Post a thought, a photo or a video.</p></li>
+      <li class="scr" style="--i:1"><span class="pf"><img src="../assets/vybe/stories.webp" alt="Stories screen of Vybe" width="560" height="1141"></span><h2>Stories</h2><p>Add music, drawings, stickers, location and tags.</p></li>
+      <li class="scr" style="--i:2"><span class="pf"><img src="../assets/vybe/chat.webp" alt="Chat screen of Vybe" width="560" height="1141"></span><h2>Chat</h2><p>Send voice notes and stickers, with read receipts.</p></li>
+      <li class="scr" style="--i:3"><span class="pf"><img src="../assets/vybe/calls.webp" alt="Calls screen of Vybe" width="560" height="1135"></span><h2>Calls</h2><p>Voice and video calls, built in.</p></li>
+      <li class="scr" style="--i:4"><span class="pf"><img src="../assets/vybe/games.webp" alt="Games screen of Vybe" width="560" height="1141"></span><h2>Games</h2><p>Play chess, Ludo and tic&#8209;tac&#8209;toe inside the chat.</p></li>
+      <li class="scr" style="--i:5"><span class="pf"><img src="../assets/vybe/profile.webp" alt="Profile screen of Vybe" width="560" height="1139"></span><h2>Profile</h2><p>Highlights keep your best stories here.</p></li>
+    </ul>
+  </div>
+</main>
+<script src="../assets/page.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Answer Sheet Evaluator | Yash Verma</title>
+<meta name="claude:search" content="Project page for AI Answer Sheet Evaluator, a desktop app for teachers. A before and after slider that wipes between a handwritten sheet and the marked version, next to how it works in 4 steps. Compact case study page with dark and light mode.">
+<meta name="description" content="A desktop app that checks handwritten answer sheets with AI and gives each student their own sheet back, marked and explained.">
+<meta name="theme-color" content="#000000">
+<script src="../assets/theme.js"></script>
+<link rel="canonical" href="https://theyashverma.xyz/answer-sheet-evaluator">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theyashverma.xyz/answer-sheet-evaluator">
+<meta property="og:title" content="AI Answer Sheet Evaluator | Yash Verma">
+<meta property="og:description" content="A desktop app that checks handwritten answer sheets with AI and gives each student their own sheet back, marked and explained.">
+<meta property="og:site_name" content="Yash Verma">
+<meta property="og:image" content="https://theyashverma.xyz/assets/preview/answer-sheet-evaluator.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Answer Sheet Evaluator, marks handwritten answer sheets with AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://theyashverma.xyz/assets/preview/answer-sheet-evaluator.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23000%27/%3E%3Cpath fill=%27%23ff2d4a%27 d=%27M18 20h8v4h4v-4h8v4h4v12h-4v4h-4v4h-4v4h-4v-4h-4v-4h-4v-4h-4V24h4z%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/page.css">
+<style>
+/* the sheet on the left, how the app works on the right */
+.ev{display:grid;grid-template-columns:clamp(420px,calc(100svh - 270px),520px) minmax(0,1fr);gap:clamp(32px,4.6vw,64px);align-items:start}
+.ba{--x:50%;position:relative;margin:0}
+.ba-in{position:relative;overflow:hidden;aspect-ratio:1200/1213;border-radius:14px;background:#fdfcf6;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba img[hidden],.ba.one .ba-line,.ba.one input{display:none}
+.ba img.one{background:#fff;object-fit:contain}
+.ba .after{clip-path:inset(0 0 0 var(--x))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#e5202b;pointer-events:none}
+.ba-line::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#e5202b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba-in:has(input:focus-visible){outline:3px solid #e5202b;outline-offset:4px}
+.pages{display:flex;gap:4px;margin-top:14px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#0d0d0d}
+.pages button{flex:1;min-height:40px;padding:0 6px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 13.5px/1 var(--disp);letter-spacing:-.04em;white-space:nowrap;cursor:pointer}
+.pages button.on{background:var(--ink);color:var(--bg)}
+.ba figcaption{margin-top:12px;font:400 13px/1.5 var(--disp);letter-spacing:-.025em;color:var(--mute)}
+.side h2{margin:0 0 18px;font:600 clamp(18px,1.6vw,21px)/1.25 var(--disp);letter-spacing:-.04em}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,2.8vw,38px);margin:0 0 30px;padding:0 0 30px;border-bottom:1px solid var(--line);list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto 1fr;font:400 14px/1.55 var(--disp);letter-spacing:-.03em;color:var(--soft)}
+.how li::before{content:counter(s);grid-row:1/3;font:600 16px/1.3 var(--disp);color:rgb(var(--neon))}
+.how b{margin-bottom:5px;font:600 16px/1.3 var(--disp);letter-spacing:-.04em;color:var(--ink)}
+.final{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.final li{position:relative;padding-left:26px;font:400 14.5px/1.5 var(--disp);letter-spacing:-.03em;color:var(--soft)}
+.final li::before{content:"";position:absolute;left:3px;top:.38em;width:5px;height:10px;border:solid rgb(var(--neon));border-width:0 2px 2px 0;transform:rotate(42deg)}
+@media(max-width:899px){.ev{grid-template-columns:minmax(0,1fr)}.ba{max-width:560px}}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+<main data-back="work" data-back-text="All projects">
+  <div class="wrap2">
+    <header class="head">
+      <div>
+        <h1>AI Answer Sheet Evaluator</h1>
+        <p>A desktop app that marks handwritten answer sheets with AI and shows students why they lost marks.</p>
+      </div>
+      <div class="btns"><a class="btn" href="https://github.com/TheYashverma18/ai-answer-sheet-evaluator" target="_blank" rel="noopener">Code on GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+    </header>
+    <div class="ev">
+      <figure class="ba" id="ba">
+        <div class="ba-in">
+          <img class="before" data-n="1" src="../assets/evaluator/before-1.webp" alt="A handwritten answer sheet before marking">
+          <img class="before" data-n="2" hidden src="../assets/evaluator/before-2.webp" alt="A handwritten answer sheet with a tree diagram, before marking">
+          <img class="after" data-n="1" src="../assets/evaluator/after-1.webp" alt="The same sheet after marking, with scores, highlighted mistakes and a feedback column">
+          <img class="after" data-n="2" hidden src="../assets/evaluator/after-2.webp" alt="The diagram sheet after marking, with the wrong part highlighted and explained">
+          <img class="one" data-n="3" hidden src="../assets/evaluator/summary.webp" alt="Sample result page showing 20 out of 25, marks for each question, strengths and areas to improve">
+          <span class="ba-line" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Drag to compare the sheet before and after marking">
+        </div>
+        <div class="pages" role="group" aria-label="Sample page"><button type="button" class="on" data-p="1">Code</button><button type="button" data-p="2">Diagram</button><button type="button" data-p="3">Result</button></div>
+        <figcaption>Drag the line to compare before and after marking. This is a sample, not a real student's sheet.</figcaption>
+      </figure>
+      <div class="side">
+        <h2>How it works</h2>
+        <ol class="how">
+          <li><b>Set up the exam</b><span>Add the question paper and answer key. The AI drafts a marking scheme and the teacher approves it.</span></li>
+          <li><b>Add the sheets</b><span>Drop in up to 100 scanned sheets: theory, numericals, code or diagrams, even with answers out of order.</span></li>
+          <li><b>Check the marks</b><span>Doubtful sheets come first. The teacher can change any mark.</span></li>
+          <li><b>Give them back</b><span>Each student gets their sheet as a PDF with marks, mistakes and feedback.</span></li>
+        </ol>
+        <h2>The teacher has the final say</h2>
+        <ul class="final"><li>Every total is added up again.</li><li>Every quoted answer is checked against the sheet.</li><li>Anything the AI is unsure about is flagged.</li></ul>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="../assets/page.js"></script>
+<script>
+{
+  const ba = $('#ba'), r = $('input', ba), cap = $('figcaption', ba), set = v => { r.value = v; ba.style.setProperty('--x', v + '%'); };
+  const say = { drag: cap.textContent, one: "The result page each student gets. This is a sample, not a real student's." };
+  let touched = false;
+  r.addEventListener('input', () => { touched = true; set(r.value); });
+  r.addEventListener('pointerdown', () => { touched = true; });
+  /* one sweep on load shows what the slider does */
+  const sweep = () => {
+    if (reduce) return;
+    touched = false;
+    const t0 = performance.now(), f = now => {
+      if (touched) return;
+      const t = Math.min(1, (now - t0) / 1700), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      set((96 - 50 * e).toFixed(1));
+      if (t < 1) requestAnimationFrame(f);
+    };
+    set(96); requestAnimationFrame(f);
+  };
+  $$('.pages button').forEach(b => b.addEventListener('click', () => {
+    const one = b.dataset.p === '3';
+    $$('.pages button').forEach(o => o.classList.toggle('on', o === b));
+    $$('img', ba).forEach(im => { im.hidden = im.dataset.n !== b.dataset.p; });
+    ba.classList.toggle('one', one); cap.textContent = one ? say.one : say.drag;
+    if (!one) sweep();
+  }));
+  setTimeout(sweep, 500);
+}
+</script>
+</body>
+</html>
