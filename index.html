@@ -1170,8 +1170,10 @@ try {
   let back = null;
   try { back = sessionStorage.getItem('homeY'); sessionStorage.removeItem('homeY'); } catch (e) { /* storage blocked */ }
   const navType = (performance.getEntriesByType('navigation')[0] || {}).type;
-  const spot = navType === 'reload' ? null : (/^#(work|about|skills)$/.exec(location.hash) || [])[1] || (navType === 'back_forward' && history.state && history.state.at), from = spot ? $('#' + spot) : null;
-  if (location.hash) try { history.replaceState({ at: spot }, '', location.pathname + location.search); } catch (e) { /* sandboxed */ }
+  let inside = false; /* did the visitor come from a page of this site? */
+  try { inside = new URL(document.referrer).host === location.host; } catch (e) { /* opened directly or from an app */ }
+  const spot = navType === 'reload' ? null : (inside && /^#(work|about|skills)$/.exec(location.hash) || [])[1] || (navType === 'back_forward' && history.state && history.state.at), from = spot ? $('#' + spot) : null;
+  if (location.hash) try { history.replaceState({ at: spot }, '', location.pathname.replace(/\/index\.html$/, /(^|\.)theyashverma\.xyz$/.test(location.hostname) ? '/' : '$&') + location.search); } catch (e) { /* sandboxed */ }
   try { history.scrollRestoration = 'manual'; } catch (e) { /* sandboxed */ }
   if (from || (back != null && navType === 'back_forward')) {
     if (GL) GL.layout();
