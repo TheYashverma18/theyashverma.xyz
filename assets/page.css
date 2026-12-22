@@ -1,6 +1,6 @@
-/* Shared look for every inner page: projects, galleries and whatever comes next */
+/* Shared look for the project pages */
 @view-transition{navigation:auto}
-:root{--bg:#000;--panel:#0d0d0d;--panel2:#151515;--line:#242424;--ink:#ece9e2;--mute:#8f8f8f;--soft:#c9c6be;--edge:#3a3a3a;--neon:180,255,57;--coral:#ff7a66;--lilac:#b79cff;--mint:#7ee0b0;--disp:"Unbounded","Arial Black",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:max(20px,4vw)}
+:root{--bg:#000;--line:#242424;--ink:#ece9e2;--mute:#8f8f8f;--soft:#c9c6be;--edge:#3a3a3a;--neon:180,255,57;--coral:#ff7a66;--disp:"Unbounded","Arial Black",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:max(20px,4vw)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);color-scheme:dark;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -8,7 +8,6 @@ a{color:inherit}
 ::selection{background:var(--coral);color:var(--bg)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* background */
 #grid{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-mask-image:radial-gradient(130% 100% at 50% 42%,#000 38%,transparent 88%);mask-image:radial-gradient(130% 100% at 50% 42%,#000 38%,transparent 88%)}

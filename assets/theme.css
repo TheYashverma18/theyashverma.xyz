@@ -41,10 +41,10 @@
 .modeswap::view-transition-old(root),.modeswap::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* light mode: white, orange and black. Dark mode's lime becomes orange */
-[data-mode=light]{--bg:#fff;--panel:#fff;--panel2:#f6f6f6;--line:#e4e4e4;--ink:#0b0b0b;--mute:#5a5a5a;--soft:#333;--neon:255,94,0;--deep:217,74,0;--coral:#ff5e00}
+[data-mode=light]{--bg:#fff;--line:#e4e4e4;--ink:#0b0b0b;--mute:#5a5a5a;--soft:#333;--neon:255,94,0;--deep:217,74,0;--coral:#ff5e00}
 html[data-mode=light]{color-scheme:light}
 [data-mode=light] ::selection{color:#000}
-[data-mode=light] .mark:hover,[data-mode=light] .mark:focus-visible,[data-mode=light] :is(.pfacts,.atext) a,[data-mode=light] .atext b{color:rgb(var(--deep))}
+[data-mode=light] .mark:hover,[data-mode=light] .mark:focus-visible,[data-mode=light] .atext a,[data-mode=light] .atext b{color:rgb(var(--deep))}
 [data-mode=light] .nav::before{background:linear-gradient(#fff 66%,rgba(255,255,255,0))}
 [data-mode=light] .top::before{background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
 [data-mode=light] .menu-pill{box-shadow:none}
@@ -63,14 +63,14 @@ html[data-mode=light]{color-scheme:light}
 [data-mode=light] .seam i{box-shadow:none}
 [data-mode=light] .seam::before{background:radial-gradient(60% 100% at 50% 100%,rgba(var(--neon),.16),transparent 70%)}
 [data-mode=light] .seam::after{box-shadow:none}
-/* id card, chessboard, folders, stickers */
-[data-mode=light]{--f1:#ff9238;--f2:#ff5e00;--f3:#cc4700;--dash:#cfcfcf;--rim:#0b0b0b;--rim2:#0b0b0b;--shade:rgba(0,0,0,.22)}
+/* id card, sketches, folders */
+[data-mode=light]{--f1:#ff9238;--f2:#ff5e00;--f3:#cc4700;--shade:rgba(0,0,0,.22)}
 [data-mode=light] .pass a{color:#ff8a3c}
 [data-mode=light] .idc{box-shadow:0 44px 70px -30px rgba(0,0,0,.55)}
 [data-mode=light] .ink{stroke:rgb(var(--neon))}
 [data-mode=light] .ink.k{stroke:#0b0b0b}
 [data-mode=light] .pinfo{box-shadow:0 24px 38px -14px rgba(0,0,0,.35),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1.5px rgba(255,255,255,.25)}
-/* contact */
+/* back to top */
 [data-mode=light] .launch{border-color:var(--line);background:#fff}
 [data-mode=light] .rocket i.b{background:#0b0b0b}
 [data-mode=light] .rocket i.w{box-shadow:none}

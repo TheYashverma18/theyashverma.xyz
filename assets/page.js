@@ -1,8 +1,7 @@
-/* Shared frame for every inner page. A page only writes its own <main>;
+/* Shared frame for the project pages. A page only writes its own <main>;
    this adds the background, your name, the back link and the copyright line. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePtr = matchMedia('(pointer: fine)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
