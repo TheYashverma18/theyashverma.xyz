@@ -57,6 +57,7 @@ main{overflow-x:clip}
 .mark::after{content:"";position:absolute;inset:-10px -9px}
 .mark{position:relative;font:700 18px/1.1 var(--disp);letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .25s}
 .mark:hover,.mark:focus-visible{color:rgb(var(--neon))}
+.mark{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 @media(max-width:700px){.mark{font-size:17px}}
 .nav::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#040404 66%,transparent);pointer-events:none}
 .menu{position:relative;display:flex}
@@ -871,6 +872,19 @@ try {
   const release = () => { clearTimeout(still); if (lenis && lenis.isScrolling) return settle(); if (held) { held = false; onScroll(); } };
   const settle = () => { clearTimeout(still); still = setTimeout(release, 220); };
   const pick = i => { picked = i; held = true; if (i !== mOn) menuTo(i); clearTimeout(still); still = setTimeout(release, 500); };
+  if (window.crypto && crypto.subtle) {
+    const sha = b => crypto.subtle.digest('SHA-256', b), hex = b => [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+    let k = null, last = 0, turn = Promise.resolve();
+    $('.mark').addEventListener('click', e => {
+      if (e.timeStamp - last > 5000) turn = turn.then(() => { k = null; });
+      last = e.timeStamp;
+      turn = turn.then(async () => {
+        k = await sha(k || new TextEncoder().encode('Yash Verma'));
+        if (!hex(await sha(new Uint8Array([...new Uint8Array(k), 120]))).startsWith('12fb6d838cb25c3a8310')) return;
+        sessionStorage.setItem('x', hex(k)); k = null; location.href = 'x/';
+      }).catch(() => { k = null; });
+    });
+  }
   $$('a[href^="#"]').forEach(a => { const i = mLinks.findIndex(l => l.getAttribute('href') === a.getAttribute('href')); if (i >= 0) a.addEventListener('click', () => pick(i)); });
   $('#toTop').addEventListener('click', () => pick(0));
   addEventListener('scroll', () => { if (held) settle(); }, { passive: true });

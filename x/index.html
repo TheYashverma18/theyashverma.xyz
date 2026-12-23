@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Verma</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<style>html{background:#000;color-scheme:dark}</style>
+</head>
+<body>
+<script>
+(async () => {
+  try {
+    const k = sessionStorage.getItem('x'), S = crypto.subtle;
+    const d = await (await fetch('x.bin')).arrayBuffer();
+    const key = await S.importKey('raw', Uint8Array.from(k.match(/../g), h => parseInt(h, 16)), 'AES-GCM', false, ['decrypt']);
+    const o = await S.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12));
+    const n = new DataView(o).getUint32(0) + 4;
+    window.D = o.slice(n);
+    document.open(); document.write(new TextDecoder().decode(o.slice(4, n))); document.close();
+  } catch (e) { location.replace('../'); }
+})();
+</script>
+</body>
+</html>
