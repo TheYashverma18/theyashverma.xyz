@@ -13,7 +13,11 @@
 (async () => {
   try {
     const k = sessionStorage.getItem('x'), S = crypto.subtle;
-    const d = await (await fetch('x.bin')).arrayBuffer();
+    sessionStorage.removeItem('x');
+    if (!k) throw 0;
+    const f = fetch('x.bin');
+    history.replaceState(null, '', '../');
+    const d = await (await f).arrayBuffer();
     const key = await S.importKey('raw', Uint8Array.from(k.match(/../g), h => parseInt(h, 16)), 'AES-GCM', false, ['decrypt']);
     const o = await S.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12));
     const n = new DataView(o).getUint32(0) + 4;
